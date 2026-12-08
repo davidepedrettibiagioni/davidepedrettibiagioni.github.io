@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Progetti, applicazioni e note tecniche di Davide Pedretti Biagioni su digital signage, IoT e automazione.">
+<title>Davide Pedretti Biagioni — Progetti e applicazioni</title>
+<style>
+:root { color-scheme: light; --paper:#f7f5ee; --ink:#19251f; --muted:#4e6055; --line:#d5dbd1; --green:#183d30; --accent:#d9ec9b; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
+a { color:inherit; text-underline-offset:.25em; }
+a:focus-visible { outline:3px solid #ae592d; outline-offset:5px; }
+.wrap { width:min(1120px, calc(100% - 48px)); margin-inline:auto; }
+header { border-bottom:1px solid var(--line); }
+nav, footer .wrap { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; padding-block:1.15rem; }
+nav div, .footer-links { display:flex; flex-wrap:wrap; gap:clamp(.65rem,3vw,2rem); }
+nav a { text-decoration:none; font-weight:600; }
+nav a:hover { text-decoration:underline; }
+.brand { display:inline-grid; place-items:center; width:3.1rem; height:3.1rem; border-radius:50%; background:var(--green); color:white; letter-spacing:-.05em; }
+.hero { padding:clamp(3rem,8vw,7.5rem) 0 clamp(3rem,6vw,5.25rem); }
+.kicker { font-size:.8rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+h1,h2,h3,p { margin:0; }
+h1,h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.055em; }
+h1 { font-size:clamp(2.7rem,8vw,6.35rem); line-height:.97; margin-block:1rem 1.4rem; overflow-wrap:break-word; }
+h2 { font-size:clamp(2.1rem,5vw,3.55rem); line-height:1.06; margin-bottom:1.2rem; }
+h3 { font-size:1.25rem; line-height:1.2; }
+.intro { max-width:42rem; color:var(--muted); font-size:clamp(1rem,2vw,1.3rem); }
+.features { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.feature { display:flex; min-height:17rem; flex-direction:column; align-items:flex-start; padding:clamp(1.3rem,4vw,2.4rem); border-radius:1rem; background:var(--green); color:#fff; }
+.feature:nth-child(2) { background:var(--accent); color:var(--ink); }
+.feature h3 { font-family:Georgia,serif; font-weight:400; font-size:clamp(1.85rem,4vw,2.9rem); letter-spacing:-.035em; margin:.65rem 0; }
+.feature p { max-width:35ch; margin-bottom:1.4rem; }
+.feature a { margin-top:auto; font-weight:700; }
+.feature.private-project { min-height:9.5rem; background:transparent; color:var(--ink); border:1px solid var(--line); }
+.feature.private-project h3 { margin-bottom:0; }
+section + section { margin-top:clamp(2.65rem,7vw,5rem); }
+.rows { list-style:none; padding:0; margin:0; border-top:1px solid var(--line); }
+.rows li { border-bottom:1px solid var(--line); }
+.rows a,.pending { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.3rem 1rem; align-items:center; padding:1.05rem .2rem; text-decoration:none; }
+.rows a:hover strong { text-decoration:underline; }
+.rows small { display:block; font-size:.95rem; color:var(--muted); }
+.rows .arrow { font-size:1.25rem; }
+footer { margin-top:4rem; border-top:1px solid var(--line); color:var(--muted); }
+@media (max-width:640px) { .features { grid-template-columns:1fr; } .wrap { width:calc(100% - 32px); } }
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Navigazione principale">
+<a class="brand" href="#inizio" aria-label="DPB, inizio">DPB</a>
+<div><a href="#progetti">Progetti</a><a href="#app">App</a><a href="#paper">Paper</a></div>
+</nav>
+</header>
+<main class="wrap" id="inizio">
+<div class="hero">
+<p class="kicker">R&amp;D · Digital Signage · Home Automation</p>
+<h1>Davide Pedretti<br>Biagioni</h1>
+<p class="intro">Sviluppo strumenti per il digital signage e sperimento con l’automazione, l’IoT e l’intelligenza artificiale in locale. Qui raccolgo i progetti, le applicazioni e gli approfondimenti tecnici.</p>
+</div>
+<section id="progetti" aria-labelledby="titolo-progetti">
+<h2 id="titolo-progetti">Progetti in evidenza</h2>
+<div class="features">
+<article class="feature">
+<span class="kicker">Gestione degli spazi</span>
+<h3>Visorix</h3>
+<p>Esplora ambienti e asset in 360° e collega gli spazi a ticket, attività e interventi di manutenzione.</p>
+<a href="https://visorix.it/">Scopri Visorix <span aria-hidden="true">↗</span></a>
+</article>
+<article class="feature">
+<span class="kicker">Digital signage</span>
+<h3>LED Wall Calculator</h3>
+<p>Configura un LED wall e prepara un preventivo a partire dalle caratteristiche della fornitura.</p>
+<a href="https://led-wall-calculator.streamlit.app/">Apri il calcolatore <span aria-hidden="true">↗</span></a>
+</article>
+<article class="feature private-project">
+<span class="kicker">Progetto privato</span>
+<h3>Instru</h3>
+</article>
+<article class="feature private-project">
+<span class="kicker">Applicazione privata</span>
+<h3>DS Manager</h3>
+</article>
+</div>
+</section>
+<section id="app" aria-labelledby="titolo-app">
+<h2 id="titolo-app">Applicazioni</h2>
+<ul class="rows">
+<li><a href="https://qr-web.streamlit.app/"><span><strong>QR Web</strong><small>Genera un codice QR da un indirizzo web.</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="https://esp32-selector.streamlit.app/"><span><strong>ESP32 Selector</strong><small>Esplora le opzioni ESP32 per il tuo progetto.</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a href="https://qr-csv.streamlit.app/"><span><strong>QR CSV</strong><small>Genera codici QR in serie a partire da un file CSV.</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+</ul>
+</section>
+<section id="paper" aria-labelledby="titolo-paper">
+<h2 id="titolo-paper">Paper</h2>
+<ul class="rows">
+<li><a href="https://drive.google.com/file/d/1i-MEiI8UJULzG4bSRXA_aGPAmkAdZIaY/view?usp=sharing"><span><strong>Architettura AI local-first</strong><small>Mac Studio, Ollama e Tailscale.</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="pending"><span><strong>ESP32 + LoRa + GPS</strong><small>PDF da aggiungere.</small></span></li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap"><span>Davide Pedretti Biagioni</span><div class="footer-links">
+<a href="https://www.google.com/maps/contrib/109026809826096199748/photos/">Foto su Google Maps <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/domu">GitHub <span aria-hidden="true">↗</span></a>
+</div></div></footer>
+</body>
+</html>
