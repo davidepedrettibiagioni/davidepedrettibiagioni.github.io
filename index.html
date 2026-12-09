@@ -228,6 +228,12 @@ nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
 [data-theme="floral"] .feature:nth-child(2) { background: linear-gradient(145deg,#e4f0e2,#fffaf7 72%); }
 [data-theme="floral"] .feature .kicker { color: var(--accent); }
 body > header { position: sticky; top: 0; z-index: 20; }
+#paper .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#paper .rows li { min-width: 0; overflow-wrap: anywhere; }
+#paper .rows a, #paper .pending { height: 100%; }
+@media (max-width: 640px) {
+  #paper .rows a, #paper .pending { padding-inline: .65rem; column-gap: .35rem; }
+}
 </style>
 </head>
 <body>
@@ -460,6 +466,7 @@ body > header { position: sticky; top: 0; z-index: 20; }
 </script>
 </body>
 </html>
+
 
 
 
