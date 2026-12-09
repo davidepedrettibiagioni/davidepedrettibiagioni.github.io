@@ -134,6 +134,42 @@ footer { margin-top: 4rem; border-top: 1px solid var(--line); color: var(--muted
 .certification img { display: block; width: min(100%, 38rem); height: auto; margin-top: 1rem; border-radius: .65rem; }
 .training-photo { margin: 0; width: min(100%, 38rem); }
 .training-photo figcaption { margin-top: .5rem; color: var(--muted); }
+.page-preferences[hidden] { display: none; }
+nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
+.page-preferences label { display: grid; gap: .15rem; color: var(--muted); font: 600 .75rem system-ui, sans-serif; }
+.page-preferences select { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; padding: .35rem; font: inherit; }
+.page-preferences select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[data-theme="massively"], [data-theme="editorial"] { color-scheme: light; --surface: #fff; --ink: #242a30; --muted: #535b62; --line: #cdd4db; }
+[data-theme="massively"] { --bg: #e7e9ec; --accent: #145a7c; }
+[data-theme="editorial"] { --bg: #fffaf7; --accent: #a83232; }
+[data-theme="massively"] header { background: #e7e9ec; }
+[data-theme="editorial"] header { background: #fffaf7; border-bottom: 3px solid var(--accent); }
+[data-theme="massively"] .brand, [data-theme="editorial"] .brand { background: var(--surface); border-color: var(--line); }
+[data-theme="massively"] .hero { border-radius: 0; background: linear-gradient(135deg,#0d1a26,#334e62); border: 0; color: white; text-align: center; }
+[data-theme="massively"] .hero h1 { font-weight: 850; }
+[data-theme="massively"] .hero .kicker { color: #b9e8ff; }
+[data-theme="massively"] .hero .intro { color: #e1edf6; margin-inline: auto; }
+[data-theme="massively"] h2 { text-transform: uppercase; letter-spacing: .02em; }
+[data-theme="massively"] .feature, [data-theme="editorial"] .feature { background: var(--surface); border-color: var(--line); border-radius: 0; }
+[data-theme="massively"] .feature p, [data-theme="editorial"] .feature p { color: var(--muted); }
+[data-theme="massively"] .feature .kicker, [data-theme="editorial"] .feature .kicker { color: var(--accent); }
+[data-theme="editorial"] .hero { background: #fff5ef; border: 0; border-top: 5px solid var(--accent); border-radius: 0; box-shadow: none; }
+[data-theme="editorial"] .intro { color: var(--muted); }
+[data-theme="editorial"] h1, [data-theme="editorial"] h2, [data-theme="editorial"] h3 { font-family: Georgia, serif; }
+[data-theme="editorial"] main section { border-top: 1px solid var(--line); padding-top: 1.65rem; }
+[data-theme="editorial"] .feature { border-top: 3px solid var(--accent); }
+[data-theme="massively"] .features { gap: 0; }
+[data-theme="massively"] .feature { min-height: 12rem; }
+@media (min-width: 900px) {
+  [data-theme="editorial"] main section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+  [data-theme="editorial"] main section > h2 { grid-column: 1; grid-row: 1 / span 3; }
+  [data-theme="editorial"] main section > :not(h2) { grid-column: 2; }
+}
 </style>
 </head>
 <body>
@@ -141,6 +177,10 @@ footer { margin-top: 4rem; border-top: 1px solid var(--line); color: var(--muted
 <nav class="wrap" aria-label="Navigazione principale">
 <a class="brand" href="#inizio" aria-label="DPB, inizio" target="_blank" rel="noopener">DPB</a>
 <div><a href="#progetti" target="_blank" rel="noopener">Progetti</a><a href="#app" target="_blank" rel="noopener">App</a><a href="#paper" target="_blank" rel="noopener">Paper</a><a href="#profilo" target="_blank" rel="noopener">Profilo</a><a href="#letture" target="_blank" rel="noopener">Letture</a><a href="#musei" target="_blank" rel="noopener">Musei</a></div>
+<div class="page-preferences" hidden>
+<label><span>Tema</span><select id="theme-choice"><option value="original">Attuale</option><option value="massively">Massively</option><option value="editorial">Editorial</option></select></label>
+<label><span>Lingua</span><select id="language-choice"><option value="it" lang="it">Italiano</option><option value="en" lang="en">English</option></select></label>
+</div>
 </nav>
 </header>
 <main class="wrap" id="inizio">
@@ -250,8 +290,111 @@ footer { margin-top: 4rem; border-top: 1px solid var(--line); color: var(--muted
 <a href="https://www.google.com/maps/contrib/109026809826096199748/photos/" target="_blank" rel="noopener">Foto su Google Maps <span aria-hidden="true">↗</span></a>
 <a href="https://github.com/domu" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
 </div></div></footer>
+<script>
+(() => {
+  const translations = {
+  "Navigazione principale": "Main navigation",
+  "DPB, inizio": "DPB, home",
+  "Attività e interessi": "Activities and interests",
+  "Tema": "Theme",
+  "Lingua": "Language",
+  "Attuale": "Original",
+  "Progetti": "Projects",
+  "Paper": "Technical papers",
+  "Profilo": "Profile",
+  "Volontariato": "Volunteering",
+  "Letture": "Reading",
+  "Musei": "Museums",
+  "Sviluppo strumenti per il digital signage e sperimento con l’automazione, l’IoT e l’intelligenza artificiale in locale. Qui raccolgo i progetti, le applicazioni e gli approfondimenti tecnici.": "I develop digital signage tools and explore automation, IoT and local AI. This site brings together my projects, apps and technical notes.",
+  "Progetti in evidenza": "Featured projects",
+  "Gestione degli spazi": "Space management",
+  "Esplora ambienti e asset in 360° e collega gli spazi a ticket, attività e interventi di manutenzione.": "Explore spaces and assets in 360° and connect them to tickets, tasks and maintenance work.",
+  "Scopri Visorix": "Explore Visorix",
+  "Configura un LED wall e prepara un preventivo a partire dalle caratteristiche della fornitura.": "Configure an LED wall and prepare a quote based on the equipment specifications.",
+  "Apri il calcolatore": "Open the calculator",
+  "Progetto privato": "Private project",
+  "Applicazione privata": "Private app",
+  "Fuori dal lavoro": "Outside work",
+  "Dal mio taccuino": "From my notebook",
+  "Musei e mostre": "Museums and exhibitions",
+  "Applicazioni": "Applications",
+  "Genera un codice QR da un indirizzo web.": "Generate a QR code from a web address.",
+  "Esplora le opzioni ESP32 per il tuo progetto.": "Explore ESP32 options for your project.",
+  "Genera codici QR in serie a partire da un file CSV.": "Generate QR codes in bulk from a CSV file.",
+  "Apri QR Web": "Open QR Web",
+  "Apri ESP32 Selector": "Open ESP32 Selector",
+  "Apri QR CSV": "Open QR CSV",
+  "Architettura AI local-first": "Local-first AI architecture",
+  "Mac Studio, Ollama e Tailscale.": "Mac Studio, Ollama and Tailscale.",
+  "PDF da aggiungere.": "PDF coming soon.",
+  "Mi occupo di digital signage, ricerca e sviluppo e gestione di progetti di digitalizzazione dei processi aziendali.": "I work in digital signage, R&D and project management for business process digitalisation.",
+  "Esperienze professionali su LinkedIn": "Professional experience on LinkedIn",
+  "Certificazioni": "Certifications",
+  "Implementazione di schermi LED · Percorso NovaStar di primo e secondo livello presso Prase. Certificato emesso il 19 novembre 2026.": "LED display implementation · Level 1 and 2 NovaStar training at Prase. Certificate issued on 19 November 2026.",
+  "Certificato NovaStar NCE di Davide Pedretti Biagioni per l’implementazione di schermi LED": "Davide Pedretti Biagioni’s NovaStar NCE certificate for LED display implementation",
+  "Schermo e attrezzatura per la configurazione di un videowall durante la formazione NovaStar presso Prase": "Display and equipment for configuring a video wall during NovaStar training at Prase",
+  "Esercitazione sul videowall durante la formazione presso Prase.": "Video wall exercise during training at Prase.",
+  "Donatore di sangue · AVIS Milano": "Blood donor · AVIS Milano",
+  "Donatore volontario dal 1990.": "Volunteer blood donor since 1990.",
+  "Dove donare il sangue": "Where to donate blood",
+  "Mi sono imbattuto per caso in Gianrico Carofiglio. Di solito scelgo un libro alla volta. Stavolta ho messo da parte la selezione e ho seguito il filo delle sue riflessioni sulle parole e sulla convivenza civile, leggendo un saggio dopo l’altro. Ora si torna nel mondo dell’avvocato Guido Guerrieri.": "I came across Gianrico Carofiglio by chance. I usually choose one book at a time. This time I put the selection process aside and followed his reflections on language and civic life from one essay to the next. Now it’s back to the world of lawyer Guido Guerrieri.",
+  "Una raccolta delle mie visite, con fotografie e appunti.": "A collection of my visits, with photographs and notes.",
+  "Milano Centrale · Ottobre 2026 · Album fotografico": "Milano Centrale · October 2026 · Photo album",
+  "La mia galleria su Google Maps": "My Google Maps gallery",
+  "Fotografie dei luoghi che ho visitato.": "Photos of the places I’ve visited.",
+  "Foto su Google Maps": "Photos on Google Maps"
+};
+  const root = document.documentElement;
+  const theme = document.querySelector('#theme-choice');
+  const language = document.querySelector('#language-choice');
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const localisedText = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const original = node.nodeValue;
+    const english = Object.hasOwn(translations, original.trim()) && translations[original.trim()];
+    if (english) localisedText.push({ node, original, english: original.replace(original.trim(), english) });
+  }
+  const localisedAttributes = [];
+  for (const element of document.querySelectorAll('[alt], [aria-label]')) {
+    for (const attribute of ['alt', 'aria-label']) {
+      const original = element.getAttribute(attribute);
+      if (Object.hasOwn(translations, original)) localisedAttributes.push({ element, attribute, original, english: translations[original] });
+    }
+  }
+
+  function setTheme(value) {
+    root.dataset.theme = value;
+  }
+
+  function setLanguage(value) {
+    const english = value === 'en';
+    root.lang = value;
+    document.title = english ? 'Davide Pedretti Biagioni — Projects and applications' : 'Davide Pedretti Biagioni — Progetti e applicazioni';
+    for (const entry of localisedText) entry.node.nodeValue = english ? entry.english : entry.original;
+    for (const entry of localisedAttributes) entry.element.setAttribute(entry.attribute, english ? entry.english : entry.original);
+  }
+
+  function connect(select, key, apply) {
+    try {
+      const saved = localStorage.getItem(key);
+      if ([...select.options].some(option => option.value === saved)) select.value = saved;
+    } catch {}
+    apply(select.value);
+    select.addEventListener('change', () => {
+      apply(select.value);
+      try { localStorage.setItem(key, select.value); } catch {}
+    });
+  }
+
+  connect(theme, 'dpb-theme', setTheme);
+  connect(language, 'dpb-language', setLanguage);
+  document.querySelector('.page-preferences').hidden = false;
+})();
+</script>
 </body>
 </html>
+
 
 
 
