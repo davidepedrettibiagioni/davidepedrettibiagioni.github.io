@@ -227,6 +227,7 @@ nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
 [data-theme="floral"] .feature { background: linear-gradient(145deg,#fae8ef,#fffaf7 72%); border-color: var(--line); border-radius: 1.65rem; }
 [data-theme="floral"] .feature:nth-child(2) { background: linear-gradient(145deg,#e4f0e2,#fffaf7 72%); }
 [data-theme="floral"] .feature .kicker { color: var(--accent); }
+body > header { position: sticky; top: 0; z-index: 20; }
 </style>
 </head>
 <body>
@@ -404,6 +405,7 @@ nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
   "Foto su Google Maps": "Photos on Google Maps"
 };
   const root = document.documentElement;
+  const header = document.querySelector('body > header');
   const theme = document.querySelector('#theme-choice');
   const language = document.querySelector('#language-choice');
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -449,10 +451,16 @@ nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
   connect(theme, 'dpb-theme', setTheme);
   connect(language, 'dpb-language', setLanguage);
   document.querySelector('.page-preferences').hidden = false;
+  function updateScrollPadding() {
+    root.style.scrollPaddingTop = (header.offsetHeight + 12) + 'px';
+  }
+  updateScrollPadding();
+  new ResizeObserver(updateScrollPadding).observe(header);
 })();
 </script>
 </body>
 </html>
+
 
 
 
