@@ -170,6 +170,63 @@ nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
   [data-theme="editorial"] main section > h2 { grid-column: 1; grid-row: 1 / span 3; }
   [data-theme="editorial"] main section > :not(h2) { grid-column: 2; }
 }
+[data-theme="tech"] {
+  --bg: #020810;
+  --surface: #071726;
+  --line: #24485e;
+  --ink: #edfaff;
+  --muted: #abc2d4;
+  --accent: #55f7e3;
+  font-family: ui-monospace, monospace;
+}
+[data-theme="tech"] body {
+  font-family: ui-monospace, monospace;
+  background-image: linear-gradient(#42d7ff0d 1px, transparent 1px), linear-gradient(90deg, #42d7ff0d 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+[data-theme="tech"] header { background: #04111e; }
+[data-theme="tech"] .hero {
+  border-radius: .25rem;
+  border-color: #42d7ff;
+  background: repeating-linear-gradient(0deg,#49e9ff14 0 1px,transparent 1px 5px), radial-gradient(ellipse at 90% 10%,#113d58,#071423 70%);
+  box-shadow: 0 0 35px #13cde12b;
+}
+[data-theme="tech"] h1 { font-size: min(6.7cqi, 4.7rem); letter-spacing: -.06em; }
+[data-theme="tech"] h2 { font-size: clamp(1.55rem,4vw,2.4rem); letter-spacing: .01em; }
+[data-theme="tech"] .feature {
+  border-radius: .25rem;
+  border-inline-start: 3px solid var(--accent);
+  background: linear-gradient(145deg,#102a42,var(--surface) 70%);
+}
+[data-theme="tech"] .feature:nth-child(2) { border-inline-start-color: #b7aaff; }
+[data-theme="floral"] {
+  color-scheme: light;
+  --bg: #fffaf6;
+  --surface: #fffdfa;
+  --line: #ddc5ce;
+  --ink: #342d32;
+  --muted: #65525c;
+  --accent: #8d3259;
+}
+[data-theme="floral"] header { background: #f7e5ed; }
+[data-theme="floral"] .brand { background: var(--surface); border-color: var(--line); }
+[data-theme="floral"] .hero {
+  border-color: var(--line);
+  background-color: #f8e6ee;
+  background-image: linear-gradient(85deg,#fff3f6 25%,#fff3f6cc 60%,#fff3f631),
+    radial-gradient(ellipse 10px 19px at 50% 30%,#bb668b99 97%,transparent),
+    radial-gradient(ellipse 19px 10px at 69% 50%,#d87f9e99 97%,transparent),
+    radial-gradient(ellipse 10px 19px at 50% 69%,#bb668b99 97%,transparent),
+    radial-gradient(ellipse 19px 10px at 31% 50%,#d87f9e99 97%,transparent),
+    radial-gradient(ellipse 10px 4px at 15% 83%,#6a957c99 97%,transparent);
+  background-size: 100% 100%, 88px 88px, 88px 88px, 88px 88px, 88px 88px, 88px 88px;
+  box-shadow: 0 20px 55px #9a59721f;
+}
+[data-theme="floral"] h1, [data-theme="floral"] h2, [data-theme="floral"] h3 { font-family: Georgia, serif; }
+[data-theme="floral"] .intro, [data-theme="floral"] .feature p { color: var(--muted); }
+[data-theme="floral"] .feature { background: linear-gradient(145deg,#fae8ef,#fffaf7 72%); border-color: var(--line); border-radius: 1.65rem; }
+[data-theme="floral"] .feature:nth-child(2) { background: linear-gradient(145deg,#e4f0e2,#fffaf7 72%); }
+[data-theme="floral"] .feature .kicker { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -178,7 +235,7 @@ nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
 <a class="brand" href="#inizio" aria-label="DPB, inizio" target="_blank" rel="noopener">DPB</a>
 <div><a href="#progetti" target="_blank" rel="noopener">Progetti</a><a href="#app" target="_blank" rel="noopener">App</a><a href="#paper" target="_blank" rel="noopener">Paper</a><a href="#profilo" target="_blank" rel="noopener">Profilo</a><a href="#letture" target="_blank" rel="noopener">Letture</a><a href="#musei" target="_blank" rel="noopener">Musei</a></div>
 <div class="page-preferences" hidden>
-<label><span>Tema</span><select id="theme-choice"><option value="original">Attuale</option><option value="massively">Massively</option><option value="editorial">Editorial</option></select></label>
+<label><span>Tema</span><select id="theme-choice"><option value="original">Attuale</option><option value="massively">Massively</option><option value="editorial">Editorial</option><option value="tech">Tecnologico</option><option value="floral">Floreale</option></select></label>
 <label><span>Lingua</span><select id="language-choice"><option value="it" lang="it">Italiano</option><option value="en" lang="en">English</option></select></label>
 </div>
 </nav>
@@ -299,6 +356,8 @@ nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
   "Tema": "Theme",
   "Lingua": "Language",
   "Attuale": "Original",
+  "Tecnologico": "Tech",
+  "Floreale": "Floral",
   "Progetti": "Projects",
   "Paper": "Technical papers",
   "Profilo": "Profile",
@@ -394,6 +453,7 @@ nav .page-preferences { margin-inline-start: auto; gap: .55rem; }
 </script>
 </body>
 </html>
+
 
 
 
