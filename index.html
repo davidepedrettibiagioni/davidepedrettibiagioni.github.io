@@ -75,6 +75,10 @@ h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.12; margin-bottom: 1.15
 h3 { font-size: 1.25rem; line-height: 1.2; }
 .intro { max-width: 39rem; color: #c4d2e6; font-size: clamp(.98rem, 2vw, 1.2rem); }
 .features { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 960px) {
+  #progetti .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #progetti .feature h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); overflow-wrap: anywhere; }
+}
 .feature {
   display: flex;
   min-height: 16rem;
@@ -279,6 +283,17 @@ body > header { position: sticky; top: 0; z-index: 20; }
 <h3>Instru</h3>
 <p>Censisci macchine e attrezzature per sede e stanza, registra gli interventi di manutenzione e consulta lo storico e le prossime scadenze.</p>
 </article>
+<article class="feature private-project">
+<span class="kicker">Digital signage · Progetto privato</span>
+<h3>DS Manager</h3>
+<p>Organizza schermi, campagne e palinsesti pubblicitari in un unico gestionale.</p>
+</article>
+<article class="feature">
+<span class="kicker">IoT · Streamlit</span>
+<h3>ESP32 Selector</h3>
+<p>Esplora le opzioni ESP32 per il tuo progetto.</p>
+<a href="https://esp32-selector.streamlit.app/" target="_blank" rel="noopener">Apri ESP32 Selector <span aria-hidden="true">↗</span></a>
+</article>
 </div>
 </section>
 <aside class="site-shortcuts" aria-label="Attività e interessi">
@@ -396,6 +411,8 @@ body > header { position: sticky; top: 0; z-index: 20; }
   "Apri il calcolatore": "Open the calculator",
   "Progetto privato": "Private project",
   "Asset Management · Progetto privato": "Asset Management · Private project",
+  "Digital signage · Progetto privato": "Digital signage · Private project",
+  "Organizza schermi, campagne e palinsesti pubblicitari in un unico gestionale.": "Manage screens, campaigns and advertising schedules in one place.",
   "Applicazione privata": "Private app",
   "Fuori dal lavoro": "Outside work",
   "Dal mio taccuino": "From my notebook",
